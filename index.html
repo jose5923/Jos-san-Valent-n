@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz San Valentín 🌷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #0a0a0a;
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Efecto de fondo con partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 20%, #1a1a1a, #000000);
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(147, 112, 219, 0.2);
+            border-radius: 50%;
+            animation: floatParticle 8s infinite;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        /* Título con efecto 3D */
+        h1 {
+            color: #fff;
+            font-size: 5rem;
+            text-align: center;
+            margin: 0 0 14px 0;
+            text-shadow: 
+                0 0 10px #ec73d2,
+                0 0 20px #fc6bc4,
+                2px 2px 4px rgba(0,0,0,0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: 4px;
+            z-index: 20;
+            transform-style: preserve-3d;
+        }
+        
+        /* Ramo de tulipanes mejorado */
+        .ramo {
+            position: relative;
+            width: 400px;
+            height: 450px;
+            margin: 10px auto;
+            z-index: 15;
+            filter: drop-shadow(0 0 20px rgba(147, 112, 219, 0.3));
+        }
+        
+        /* Base del ramo */
+        .ramo-base {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 25px;
+            background: linear-gradient(135deg, #8b4513, #654321);
+            border-radius: 50% 50% 20px 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 5;
+        }
+        
+        /* Tallos */
+        .tallo {
+            position: absolute;
+            bottom: 60px;
+            width: 6px;
+            height: 180px;
+            background: linear-gradient(to top, #228b22, #32cd32);
+            border-radius: 4px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+            transform-origin: bottom center;
+            z-index: 6;
+        }
+        
+        .tallo1 { left: 160px; transform: rotate(-3deg); }
+        .tallo2 { left: 200px; transform: rotate(0deg); }
+        .tallo3 { left: 240px; transform: rotate(3deg); }
+        
+        /* Hojas */
+        .hoja {
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(145deg, #228b22, #32cd32);
+            border-radius: 80% 0 80% 0;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+            z-index: 7;
+        }
+        
+        .hoja1 {
+            left: 150px;
+            bottom: 160px;
+            transform: rotate(-35deg);
+        }
+        
+        .hoja2 {
+            left: 190px;
+            bottom: 130px;
+            transform: rotate(25deg);
+        }
+        
+        .hoja3 {
+            left: 230px;
+            bottom: 150px;
+            transform: rotate(-45deg);
+        }
+        
+        .hoja4 {
+            left: 270px;
+            bottom: 120px;
+            transform: rotate(15deg);
+        }
+        
+        /* Tulipanes compactos */
+        .tulipan {
+            position: absolute;
+            bottom: 220px;
+            width: 60px;
+            height: 80px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+            animation: sway 4s ease-in-out infinite;
+            transform-origin: bottom center;
+            z-index: 8;
+        }
+        
+        .tulipan1 { left: 140px; animation-delay: 0s; }
+        .tulipan2 { left: 190px; animation-delay: 0.5s; }
+        .tulipan3 { left: 240px; animation-delay: 1s; }
+        
+        /* Pétalos morados - más compactos */
+        .petalo {
+            position: absolute;
+            width: 40px;
+            height: 55px;
+            background: radial-gradient(circle at 40% 30%, #d8bfd8, #9370db, #8a2be2);
+            border-radius: 60% 40% 50% 50%;
+            transform-origin: bottom center;
+            box-shadow: 
+                inset -3px -3px 8px rgba(0,0,0,0.4),
+                inset 3px 3px 10px rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Pétalo frontal */
+        .petalo-frente {
+            top: 5px;
+            left: 10px;
+            width: 40px;
+            height: 55px;
+            background: radial-gradient(circle at 45% 35%, #e6c9e6, #9370db, #7b68ee);
+            z-index: 9;
+        }
+        
+        /* Pétalos laterales */
+        .petalo-izq {
+            top: 10px;
+            left: -5px;
+            width: 35px;
+            height: 50px;
+            transform: rotate(-15deg);
+            background: radial-gradient(circle at 30% 40%, #d8bfd8, #8a2be2);
+            z-index: 8;
+        }
+        
+        .petalo-der {
+            top: 10px;
+            left: 25px;
+            width: 35px;
+            height: 50px;
+            transform: rotate(15deg);
+            background: radial-gradient(circle at 60% 40%, #d8bfd8, #8a2be2);
+            z-index: 8;
+        }
+        
+        /* Pétalos traseros */
+        .petalo-trasero {
+            top: -5px;
+            left: 5px;
+            width: 45px;
+            height: 60px;
+            background: radial-gradient(circle at 40% 30%, #9370db, #6a5acd);
+            opacity: 0.7;
+            z-index: 7;
+        }
+        
+        /* Centro de la flor */
+        .centro-flor {
+            position: absolute;
+            top: 20px;
+            left: 18px;
+            width: 18px;
+            height: 22px;
+            background: radial-gradient(circle at 40% 40%, #ffd700, #daa520);
+            border-radius: 50% 50% 30% 30%;
+            box-shadow: 
+                0 0 10px #ffd700,
+                inset -2px -2px 5px rgba(0,0,0,0.3);
+            z-index: 10;
+            animation: centerGlow 2s ease-in-out infinite;
+        }
+        
+        .centro-flor::before,
+        .centro-flor::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 2px;
+            box-shadow: 0 0 5px #ffaa00;
+        }
+        
+        .centro-flor::before {
+            top: -4px;
+            left: 4px;
+            transform: rotate(-8deg);
+        }
+        
+        .centro-flor::after {
+            top: -4px;
+            right: 4px;
+            transform: rotate(8deg);
+        }
+        
+        /* Textura de los pétalos */
+        .venas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.1) 0px,
+                rgba(255,255,255,0.1) 1px,
+                transparent 1px,
+                transparent 6px
+            );
+            pointer-events: none;
+            z-index: 11;
+            border-radius: inherit;
+        }
+        
+        /* Corazones flotantes */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #9370db;
+            font-size: 24px;
+            animation: floatHeart 8s linear infinite;
+            text-shadow: 0 0 20px #8a2be2, 0 0 40px #9370db;
+            opacity: 0;
+            filter: drop-shadow(0 0 5px #9370db);
+        }
+        
+        /* Mensaje sorpresa */
+        .mensaje-sorpresa {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, #1a1a1a, #000000);
+            border: 3px solid #9370db;
+            border-radius: 30px;
+            padding: 50px;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 0 100px #8a2be2, 0 0 200px #9370db;
+            text-align: center;
+            max-width: 80%;
+            animation: messageAppear 0.5s ease-out;
+        }
+        
+        .mensaje-sorpresa p {
+            color: #f1e5ed;
+            font-size: 2.5rem;
+            margin: 20px 0;
+            line-height: 1.5;
+            text-shadow: 0 0 10px #f748df;
+        }
+        
+        .mensaje-sorpresa .flor-mensaje {
+            font-size: 3rem;
+            animation: bounce 1s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        .cerrar-mensaje {
+            background: linear-gradient(45deg, #8a2be2, #9370db);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            transition: all 0.3s;
+            margin-top: 30px;
+            border: 2px solid #fff0f5;
+            box-shadow: 0 0 20px #9370db;
+        }
+        
+        .cerrar-mensaje:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #9370db;
+        }
+        
+        /* Botón sorpresa */
+        .btn-sorpresa {
+            background: linear-gradient(45deg, transparent, rgba(147, 112, 219, 0.2));
+            border: 2px solid #9370db;
+            color: #9370db;
+            padding: 15px 50px;
+            font-size: 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            transition: all 0.3s;
+            margin-top: 30px;
+            z-index: 20;
+            position: relative;
+            box-shadow: 0 0 30px rgba(147, 112, 219, 0.5);
+            text-shadow: 0 0 10px #8a2be2;
+        }
+        
+        .btn-sorpresa:hover {
+            background: #9370db;
+            color: #000000;
+            transform: scale(1.1);
+            box-shadow: 0 0 60px #9370db;
+        }
+        
+        /* Animaciones */
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px #9370db, 0 0 40px #8a2be2, 2px 2px 4px black; }
+            50% { text-shadow: 0 0 40px #9370db, 0 0 80px #8a2be2, 0 0 120px #9370db, 2px 2px 4px black; }
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(50vh) translateX(-15px) rotate(180deg) scale(1.3);
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) translateX(10px) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes centerGlow {
+            0%, 100% { filter: brightness(1); box-shadow: 0 0 10px #ffd700; }
+            50% { filter: brightness(1.3); box-shadow: 0 0 20px #ffd700, 0 0 30px #daa520; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes messageAppear {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-20px) translateX(5px); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Contenido principal -->
+    <div class="container">
+        <h1>Feliz San Valentín 🌷</h1>
+        
+        <!-- Ramo de tulipanes compactos -->
+        <div class="ramo">
+            <!-- Base del ramo -->
+            <div class="ramo-base"></div>
+            
+            <!-- Tallos -->
+            <div class="tallo tallo1"></div>
+            <div class="tallo tallo2"></div>
+            <div class="tallo tallo3"></div>
+            
+            <!-- Hojas -->
+            <div class="hoja hoja1"></div>
+            <div class="hoja hoja2"></div>
+            <div class="hoja hoja3"></div>
+            <div class="hoja hoja4"></div>
+            
+            <!-- Tulipán 1 - Compacto y morado -->
+            <div class="tulipan tulipan1">
+                <div class="petalo petalo-trasero"></div>
+                <div class="petalo petalo-izq"></div>
+                <div class="petalo petalo-der"></div>
+                <div class="petalo petalo-frente"></div>
+                <div class="centro-flor"></div>
+                <div class="venas"></div>
+            </div>
+            
+            <!-- Tulipán 2 -->
+            <div class="tulipan tulipan2">
+                <div class="petalo petalo-trasero"></div>
+                <div class="petalo petalo-izq"></div>
+                <div class="petalo petalo-der"></div>
+                <div class="petalo petalo-frente"></div>
+                <div class="centro-flor"></div>
+                <div class="venas"></div>
+            </div>
+            
+            <!-- Tulipán 3 -->
+            <div class="tulipan tulipan3">
+                <div class="petalo petalo-trasero"></div>
+                <div class="petalo petalo-izq"></div>
+                <div class="petalo petalo-der"></div>
+                <div class="petalo petalo-frente"></div>
+                <div class="centro-flor"></div>
+                <div class="venas"></div>
+            </div>
+        </div>
+        
+        <!-- Botón sorpresa -->
+        <button class="btn-sorpresa" onclick="mostrarMensaje()">💜 Mensaje Especial 💜</button>
+    </div>
+    
+    <!-- Mensaje sorpresa -->
+    <div class="mensaje-sorpresa" id="mensajeSorpresa">
+        <div class="flor-mensaje">🌷</div>
+        <p id="mensajePersonalizado">feliz san valetín...<br>se que aun no te  conozco de mucho pero me encantaria conocerte más</p>
+        <div class="flor-mensaje">🌷</div>
+        <button class="cerrar-mensaje" onclick="cerrarMensaje()">Con carño, siempre</button>
+    </div>
+
+    <script>
+        // Crear partículas de fondo
+        function crearParticulas() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 5 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 8 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Crear corazones flotantes
+        function crearCorazonesFlotantes() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            const elementos = ['❤️',' 💜', '💖', '💗', '💕', '💝', '🌷', '🌸'];
+            
+            function agregarCorazon() {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = elementos[Math.floor(Math.random() * elementos.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }
+            
+            setInterval(agregarCorazon, 400);
+        }
+        
+        // Mostrar mensaje sorpresa
+        function mostrarMensaje() {
+            const mensaje = document.getElementById('mensajeSorpresa');
+            mensaje.style.display = 'block';
+            
+            // Crear explosión de corazones morados
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    crearCorazonExplosivo();
+                }, i * 50);
+            }
+        }
+        
+        function crearCorazonExplosivo() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💜';
+            heart.style.left = '50%';
+            heart.style.top = '50%';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = '35px';
+            heart.style.animation = 'none';
+            heart.style.transform = 'translate(-50%, -50%)';
+            heart.style.opacity = '1';
+            heart.style.transition = 'all 0.8s';
+            heart.style.zIndex = '1000';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.opacity = '0';
+                heart.style.transform = `translate(-50%, -50%) translate(${Math.random() * 300 - 150}px, ${Math.random() * 300 - 150}px) rotate(${Math.random() * 360}deg)`;
+                setTimeout(() => heart.remove(), 800);
+            }, 50);
+        }
+        
+        // Cerrar mensaje
+        function cerrarMensaje() {
+            const mensaje = document.getElementById('mensajeSorpresa');
+            mensaje.style.display = 'none';
+        }
+        
+        // Inicializar
+        window.onload = function() {
+            crearParticulas();
+            crearCorazonesFlotantes();
+            
+            // Personaliza el mensaje aquí 
+            // no te conozco de mucho, pero me encantaria seguirte conociendo más(opcional)
+            // document.getElementById('mensajePersonalizado').innerHTML = "Tu mensaje aquí...";
+        };
+    </script>
+</body>
+</html>
